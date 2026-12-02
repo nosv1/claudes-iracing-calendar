@@ -15,6 +15,7 @@ const WEEKEND_START_HOUR = 12;
 
 /**
  * Tonight: today's fromHour–toHour in local time (tomorrow's once tonight's is over).
+ * Tomorrow: tomorrow's fromHour–toHour.
  * Weekend: Friday noon to Monday 00:00, the coming one, or the rest of this one.
  * @param {Settings} settings
  * @param {Date} now
@@ -30,6 +31,9 @@ export function windowFor(settings, now) {
     const from = new Date(y, m, d + over, settings.fromHour);
     const to = new Date(y, m, d + over, settings.toHour);
     return { from: new Date(Math.max(from.getTime(), now.getTime() - JUST_STARTED_MS)), to };
+  }
+  if (settings.view === 'tomorrow') {
+    return { from: new Date(y, m, d + 1, settings.fromHour), to: new Date(y, m, d + 1, settings.toHour) };
   }
   const weekday = now.getDay();
   const daysToFriday = weekday === 0 ? -2 : FRIDAY - weekday; // Sunday counts as this weekend

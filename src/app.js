@@ -100,7 +100,7 @@ function detailCell(session, state) {
     ? `${series.cars.slice(0, MAX_CARS_SHOWN).join(', ')} +${series.cars.length - MAX_CARS_SHOWN}` : series.cars.join(', ');
   cell.append(title, el('div', 'track', week.track === '' ? 'Track not readable in the PDF' : week.track),
     el('div', 'cars', cars), el('div', 'cadence', cadenceLabel(series)));
-  const partners = practicePartners(series, week, { all: state.all, at: new Date() });
+  const partners = practicePartners(series, week, { all: state.all, at: session.start });
   if (partners.length > 0) {
     const text = partners.map((p) => `${shortName(p.name)} (${cadenceLabel(p)})`).join(' · ');
     cell.append(el('div', 'practice', `Same combo this week: ${text}`));
@@ -188,7 +188,7 @@ function drawControls(state, redraw) {
  * @param {() => void} redraw
  */
 function drawTabs(state, redraw) {
-  for (const view of /** @type {const} */ (['tonight', 'weekend'])) {
+  for (const view of /** @type {const} */ (['tonight', 'tomorrow', 'weekend'])) {
     const tab = byId(`tab-${view}`);
     tab.classList.toggle('on', state.settings.view === view);
     tab.onclick = () => {
@@ -197,7 +197,7 @@ function drawTabs(state, redraw) {
       redraw();
     };
   }
-  byId('window-hours').hidden = state.settings.view !== 'tonight';
+  byId('window-hours').hidden = state.settings.view === 'weekend';
 }
 
 async function main() {

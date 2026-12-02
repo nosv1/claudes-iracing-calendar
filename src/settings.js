@@ -2,7 +2,7 @@
 // runs on (even or odd), which the schedule PDF doesn't say and the driver taps to set once.
 
 /**
- * @typedef {'tonight' | 'weekend'} View
+ * @typedef {'tonight' | 'tomorrow' | 'weekend'} View
  * @typedef {{ view: View, minMins: number, fromHour: number, toHour: number, categories: string[], laps: boolean }} Settings
  * @typedef {Record<string, 'even' | 'odd'>} Parities series name -> the hour it races on
  */
@@ -54,7 +54,7 @@ export function loadSettings() {
     ? s['categories'].filter((c) => typeof c === 'string' && CATEGORIES.includes(c)).map(String)
     : DEFAULTS.categories;
   return {
-    view: s['view'] === 'weekend' ? 'weekend' : 'tonight',
+    view: s['view'] === 'weekend' || s['view'] === 'tomorrow' ? s['view'] : 'tonight',
     minMins: clampInt(s['minMins'], 0, 1440, DEFAULTS.minMins),
     fromHour: clampInt(s['fromHour'], 0, 23, DEFAULTS.fromHour),
     toHour: clampInt(s['toHour'], 1, 24, DEFAULTS.toHour),

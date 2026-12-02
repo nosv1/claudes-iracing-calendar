@@ -97,6 +97,9 @@ test('windows', () => {
   const tuesdayEvening = new Date(2026, 11, 1, 20, 0);
   const tonight = windowFor({ ...DEFAULTS, view: 'tonight' }, tuesdayEvening);
   assert.equal(tonight.to.getTime(), new Date(2026, 11, 2, 0, 0).getTime());
+  const tomorrow = windowFor({ ...DEFAULTS, view: 'tomorrow' }, tuesdayEvening);
+  assert.equal(tomorrow.from.getTime(), new Date(2026, 11, 2, 18, 0).getTime());
+  assert.equal(tomorrow.to.getTime(), new Date(2026, 11, 3, 0, 0).getTime());
   const weekend = windowFor({ ...DEFAULTS, view: 'weekend' }, tuesdayEvening);
   assert.equal(weekend.from.getTime(), new Date(2026, 11, 4, 12, 0).getTime());
   assert.equal(weekend.to.getTime(), new Date(2026, 11, 7, 0, 0).getTime());
