@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Main events · iRacing</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Main events</h1>
+    <nav>
+      <button id="tab-tonight" type="button">Tonight</button>
+      <button id="tab-weekend" type="button">This weekend</button>
+    </nav>
+  </header>
+  <section class="filters">
+    <label>Races longer than <input id="min-mins" type="number" min="0" max="1440" step="5"> min</label>
+    <span id="window-hours">from <input id="from-hour" type="number" min="0" max="23"> to
+      <input id="to-hour" type="number" min="1" max="24"> h</span>
+    <span id="categories"></span>
+    <label class="cat"><input id="laps" type="checkbox"> include races set in laps</label>
+  </section>
+  <p id="range" class="range"></p>
+  <main id="list"><p class="empty">Loading…</p></main>
+  <footer>
+    <p id="source"></p>
+    <p>Times are your local time. "or 9:30?" means the PDF says "every 2 hours" without the hour: tap it once
+      you've seen which, and it's remembered. Practice and qualifying lengths aren't in the PDF.</p>
+  </footer>
+</body>
+</html>

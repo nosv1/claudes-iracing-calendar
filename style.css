@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1115; --panel: #171a21; --line: #262b36; --text: #e6e8ee; --dim: #8b93a5; --accent: #4f8cff;
+  --r: #e5484d; --d: #f76b15; --c: #ffc53d; --b: #46a758; --a: #3e63dd;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 860px; padding: 16px; background: var(--bg); color: var(--text); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 22px; }
+nav { display: flex; gap: 6px; }
+button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 12px; cursor: pointer; }
+nav button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 14px 0 6px; color: var(--dim); }
+.filters input[type=number] { width: 4.2em; font: inherit; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+#categories { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.cat { white-space: nowrap; }
+.range { color: var(--dim); margin: 4px 0 10px; font-size: 13px; }
+.row { display: grid; grid-template-columns: 7.5em 1fr auto; gap: 12px; padding: 10px 12px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+.time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.guess { display: block; margin-top: 4px; padding: 1px 6px; font-size: 12px; color: var(--dim); }
+.title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lic { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 4px; font-size: 12px;
+  font-weight: 700; color: #111; }
+.lic-R { background: var(--r); } .lic-D { background: var(--d); } .lic-C { background: var(--c); }
+.lic-B { background: var(--b); } .lic-A { background: var(--a); color: #fff; }
+.chip { font-size: 11px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); }
+.track { margin-top: 2px; }
+.cars, .cadence { color: var(--dim); font-size: 13px; }
+.practice { margin-top: 4px; font-size: 13px; color: #9ecbff; }
+.length { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.empty { color: var(--dim); }
+footer { color: var(--dim); font-size: 12px; margin-top: 20px; }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 5.5em 1fr; }
+  .length { grid-column: 2; }
+}
