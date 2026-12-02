@@ -20,8 +20,14 @@ Falken Sports Car Challenge and Super Formula Lights odd (9:30, 9:45).
 repeated race lengths are a merged cell, so blanks take the previous week's; endurance lengths wrap ("360" …
 "mins"); heat races use the feature length (F:30L).
 
+**Later 12-01:** Tomorrow tab (his ask). He pointed at https://iracing.pmsoftwaredevs.com/data/2026_s4.json:
+built from the same cadence text with even hours assumed (Falken, SF Lights wrong vs his race guide), no cars,
+1397 of 2268 weeks without a length. Its one addition: `special_events` (Chili Bowl 12-15, PCC @ VIR 12-18,
+ROAR 01-09, Daytona 24 01-16, …). Offered a "Special events" strip from it; his answer pending.
+
 ## Next
 
+- **His call pending:** the special events strip.
 - His look at the page: what's missing, what's noise.
 - Remote: he set `nosv1/claudes-iraing-calendar` (typo?), which didn't exist at 12-01 21:34. Push once fixed.
 - GitHub Pages, so it works on his phone.
